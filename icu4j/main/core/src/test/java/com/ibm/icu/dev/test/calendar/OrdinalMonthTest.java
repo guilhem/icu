@@ -63,9 +63,10 @@ public class OrdinalMonthTest extends CoreTestFmwk {
             Calendar cc2 = cc1.clone();
             Calendar cc3 = cc1.clone();
 
-            cc1.set(Calendar.EXTENDED_YEAR, 2134);
-            cc2.set(Calendar.EXTENDED_YEAR, 2134);
-            cc3.set(Calendar.EXTENDED_YEAR, 2134);
+            int year = Math.min(2134, cc1.getMaximum(Calendar.EXTENDED_YEAR));
+            cc1.set(Calendar.EXTENDED_YEAR, year);
+            cc2.set(Calendar.EXTENDED_YEAR, year);
+            cc3.set(Calendar.EXTENDED_YEAR, year);
             cc1.set(Calendar.MONTH, 5);
             cc2.set(Calendar.ORDINAL_MONTH, 5);
             cc3.setTemporalMonthCode("M06");
@@ -109,10 +110,11 @@ public class OrdinalMonthTest extends CoreTestFmwk {
             VerifyMonth("cc3", cc3, 7, 7, false, "M08");
 
             cc1.set(Calendar.DATE, 3);
-            // For "M13", do not return error for these three calendars.
+            // These calendars have a thirteenth month every year.
             if (calendar.equals("coptic")
                     || calendar.equals("ethiopic")
-                    || calendar.equals("ethiopic-amete-alem")) {
+                    || calendar.equals("ethiopic-amete-alem")
+                    || calendar.equals("frrev")) {
                 cc1.setTemporalMonthCode("M13");
                 assertEquals(
                         "get(Calendar.MONTH) after setTemporalMonthCode(\"M13\")",
@@ -426,6 +428,7 @@ public class OrdinalMonthTest extends CoreTestFmwk {
             {"chinese", 0, 12, 0, 11},
             {"indian", 0, 11, 0, 11},
             {"coptic", 0, 12, 0, 12},
+            {"frrev", 0, 12, 0, 12},
             {"ethiopic", 0, 12, 0, 12},
             {"ethiopic-amete-alem", 0, 12, 0, 12},
             {"iso8601", 0, 11, 0, 11},
@@ -502,6 +505,8 @@ public class OrdinalMonthTest extends CoreTestFmwk {
             {"indian", 1944, 0, 11},
             {"indian", 1945, 0, 11},
             {"indian", 1946, 0, 11},
+            {"frrev", 2, 0, 12},
+            {"frrev", 3, 0, 12},
             {"coptic", 1737, 0, 12},
             {"coptic", 1738, 0, 12},
             {"coptic", 1739, 0, 12},
