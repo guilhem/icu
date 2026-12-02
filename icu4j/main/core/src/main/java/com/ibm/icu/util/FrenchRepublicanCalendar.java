@@ -123,6 +123,21 @@ final class FrenchRepublicanCalendar extends Calendar {
     }
 
     @Override
+    public void roll(int field, int amount) {
+        if (field != YEAR) {
+            super.roll(field, amount);
+            return;
+        }
+        if (amount % LAST_YEAR == 0) {
+            // Preserve the resolved instant across a time-zone overlap.
+            return;
+        }
+        // Era zero is bounded in this calendar.
+        set(YEAR, Math.floorMod((long) get(YEAR) - 1 + amount, LAST_YEAR) + 1);
+        pinField(DAY_OF_MONTH);
+    }
+
+    @Override
     public int fieldDifference(Date when, int field) {
         Calendar target = clone();
         target.setTime(when);
