@@ -996,6 +996,7 @@ en{
             dangi{"Dangi Calendar"}
             ethiopic{"Ethiopic Calendar"}
             ethiopic-amete-alem{"Ethiopic Amete Alem Calendar"}
+            frrev{"French Republican Calendar"}
             gregorian{"Gregorian Calendar"}
             hebrew{"Hebrew Calendar"}
             indian{"Indian National Calendar"}
@@ -1016,6 +1017,7 @@ en{
             dangi{"Dangi"}
             ethiopic{"Ethiopic"}
             ethiopic-amete-alem{"Ethiopic Amete Alem"}
+            frrev{"French Republican"}
             gregorian{"Gregorian"}
             hebrew{"Hebrew"}
             indian{"Indian National"}

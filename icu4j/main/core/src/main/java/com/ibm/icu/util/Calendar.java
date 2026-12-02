@@ -1765,6 +1765,9 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
                 cal = new EthiopicCalendar(zone, locale);
                 ((EthiopicCalendar) cal).setAmeteAlemEra(true);
                 break;
+            case FRENCH_REPUBLICAN:
+                cal = new FrenchRepublicanCalendar(zone, locale);
+                break;
             case HEBREW:
                 cal = new HebrewCalendar(zone, locale);
                 break;
@@ -3949,9 +3952,7 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
             int max = 1;
             // Find a value that is too large
             for (; ; ) {
-                setTimeInMillis(startMs);
-                add(field, max);
-                long ms = getTimeInMillis();
+                long ms = fieldDifferenceProbe(startMs, field, max);
                 if (ms == targetMs) {
                     return max;
                 } else if (ms > targetMs) {
@@ -3971,9 +3972,7 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
             while ((max - min) > 1) {
                 int t = min + (max - min) / 2; // make sure intermediate values don't exceed
                 // FIELD_DIFF_MAX_INT
-                setTimeInMillis(startMs);
-                add(field, t);
-                long ms = getTimeInMillis();
+                long ms = fieldDifferenceProbe(startMs, field, t);
                 if (ms == targetMs) {
                     return t;
                 } else if (ms > targetMs) {
@@ -3994,9 +3993,7 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
             int max = -1;
             // Find a value that is too small
             for (; ; ) {
-                setTimeInMillis(startMs);
-                add(field, max);
-                long ms = getTimeInMillis();
+                long ms = fieldDifferenceProbe(startMs, field, max);
                 if (ms == targetMs) {
                     return max;
                 } else if (ms < targetMs) {
@@ -4014,9 +4011,7 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
             while ((min - max) > 1) {
                 int t = min + (max - min) / 2; // make sure intermediate values don't exceed
                 // FIELD_DIFF_MAX_INT
-                setTimeInMillis(startMs);
-                add(field, t);
-                long ms = getTimeInMillis();
+                long ms = fieldDifferenceProbe(startMs, field, t);
                 if (ms == targetMs) {
                     return t;
                 } else if (ms < targetMs) {
@@ -4030,6 +4025,12 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
         setTimeInMillis(startMs);
         add(field, min);
         return min;
+    }
+
+    long fieldDifferenceProbe(long startMs, int field, int amount) {
+        setTimeInMillis(startMs);
+        add(field, amount);
+        return getTimeInMillis();
     }
 
     /**
